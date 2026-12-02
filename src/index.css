@@ -14,9 +14,7 @@
     aspect-ratio: 1 / 1;
     object-fit: cover;
     border-radius: 50%;
-    border: 5px solid white;
-    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.254);
-    transition: scale 0.3s;
+       transition: scale 0.3s;
   }
 
   img:hover{
@@ -24,3 +22,15 @@
     cursor: pointer;
   }
 }
+
+.imageHolder{
+  padding: 5px;
+  border-radius: 50%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.254);
+  transition: background 0.3s;
+}
+

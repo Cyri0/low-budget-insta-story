@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
 import ImageUpload from './components/ImageUpload'
+import ImageSticker from './components/ImageSticker'
 
-type StoryImage = {
+export type StoryImage = {
   imageBase64: string,
-  date: string
+  date: string,
+  time: number
 }
 
 const App = () => {
@@ -12,7 +14,8 @@ const App = () => {
   const uploadImage = (img: string) => {
     const currentImage:StoryImage = {
       imageBase64: img,
-      date: (new Date()).toLocaleString()
+      date: (new Date()).toLocaleString(),
+      time: 30
     }
     setImages(prev => [...prev, currentImage])
   }
@@ -22,9 +25,19 @@ const App = () => {
       const currentDate = new Date()
       images.forEach(image => {
         const imageDate = new Date(image.date)
-        
-        if(currentDate.getTime() - imageDate.getTime() > 30 * 1000){          
+        const time = currentDate.getTime() - imageDate.getTime()
+        if(time > 30 * 1000){          
           setImages(prev => prev.filter(e => e !== image))
+        }else{
+          setImages(prev => prev.map(e => {
+            if(e === image){
+              return {
+                ...e,
+                time: 30 - Math.floor(time / 1000)
+              }
+            }
+            return e
+          })) 
         }
       })
 
@@ -40,7 +53,7 @@ const App = () => {
       <ImageUpload onImageConverted={(img)=>uploadImage(img)}/>
 
       <div className="wrapper">
-        {images.map(image => <img src={image.imageBase64} title={image.date} />)}
+        {images.map(image => <ImageSticker image={image}/>)}
       </div>
     </div>
   )
