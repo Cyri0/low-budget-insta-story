@@ -3,3 +3,24 @@
   margin: 0;
   padding: 0;
 }
+
+.wrapper{
+
+  display: flex;
+  gap: 10px;
+
+  img{
+    width:100px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid white;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.254);
+    transition: scale 0.3s;
+  }
+
+  img:hover{
+    scale: 1.1;
+    cursor: pointer;
+  }
+}
