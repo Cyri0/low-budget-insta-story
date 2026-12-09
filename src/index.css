@@ -24,7 +24,7 @@
 }
 
 .imageHolder{
-  padding: 5px;
+  padding: 10px;
   border-radius: 50%;
   aspect-ratio: 1 / 1;
   display: flex;
@@ -33,4 +33,3 @@
   box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.254);
   transition: background 0.3s;
 }
-
