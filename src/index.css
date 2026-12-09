@@ -16,6 +16,16 @@
     transition: scale 0.3s;
   }
   
+  >button{
+    background: white;
+    border: none;
+    box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.2);
+    font-size: 3rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
   img{
     width: 100%;
     aspect-ratio: 1 / 1;
@@ -50,9 +60,11 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  z-index: 1;
 
   >div{
-    padding: 20px;
+    z-index: 5;
+    padding: 50px;
     background: white;
     border-radius: 5px;
     position: relative;
@@ -61,6 +73,8 @@
       position: absolute;
       right: 10px;
       top: 10px;
+      width: 30px;
+      aspect-ratio: 1 / 1;
     }
   }
 }

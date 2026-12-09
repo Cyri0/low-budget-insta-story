@@ -11,8 +11,9 @@ const NewImage = ({ uploadImage }: NewImageProps) => {
 
   return (<>
     <button className="newImage" onClick={() => setToggle(true)}>➕</button>
-    {toggle && <section onClick={()=>setToggle(false)} className="newImageModal">
-      <div>
+    {toggle && 
+    <section onClick={()=>setToggle(false)} className="newImageModal">
+      <div onClick={e => e.stopPropagation()}>
         <button className="closeBtn" onClick={() => setToggle(false)}>X</button>
         <h2>Adj hozzá új képet!</h2>
         <ImageUpload onImageConverted={
@@ -22,6 +23,7 @@ const NewImage = ({ uploadImage }: NewImageProps) => {
           }
         } />
       </div>
+
     </section>}
   </>
   )
