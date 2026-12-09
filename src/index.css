@@ -9,12 +9,18 @@
   display: flex;
   gap: 10px;
 
-  img{
+  >div, >button{
     width:100px;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    transition: scale 0.3s;
+  }
+  
+  img{
+    width: 100%;
     aspect-ratio: 1 / 1;
     object-fit: cover;
     border-radius: 50%;
-       transition: scale 0.3s;
   }
 
   img:hover{
@@ -32,4 +38,29 @@
   align-items: center;
   box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.254);
   transition: background 0.3s;
+}
+
+.newImageModal{
+  width: 100%;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  >div{
+    padding: 20px;
+    background: white;
+    border-radius: 5px;
+    position: relative;
+
+    .closeBtn{
+      position: absolute;
+      right: 10px;
+      top: 10px;
+    }
+  }
 }

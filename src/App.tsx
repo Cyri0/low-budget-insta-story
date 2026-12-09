@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import ImageUpload from './components/ImageUpload'
 import ImageSticker from './components/ImageSticker'
+import NewImage from './components/NewImage'
 
 export type StoryImage = {
   imageBase64: string,
@@ -50,9 +51,8 @@ const App = () => {
 
   return (
     <div>
-      <ImageUpload onImageConverted={(img)=>uploadImage(img)}/>
-
       <div className="wrapper">
+        <NewImage uploadImage={(img)=>uploadImage(img)}/>
         {images.map(image => <ImageSticker image={image}/>)}
       </div>
     </div>
